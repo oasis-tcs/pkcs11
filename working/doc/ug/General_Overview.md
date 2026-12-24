@@ -21,7 +21,18 @@ operations, and ends with one or more cryptographic devices, on which some or
 all the operations are actually performed. A user may or may not be associated
 with an application.
 
-![General Cryptoki model](image002.png "Figure 1"){#figure_1}    
+```mermaid
+flowchart TD
+    app["Application"] --> lib["Cryptoki Library"]
+    lib --> s1["Slot 1"]
+    lib --> s2["Slot 2"]
+    lib --> sn["Slot N"]
+    s1 --> t1["Token 1"]
+    s2 --> t2["Token 2"]
+    sn --> tn["Token N"]
+```
+
+*Figure 1: General Cryptoki model*    
 
 Cryptoki provides an interface to one or more cryptographic devices that are
 active in the system through a number of "slots". Each slot, which corresponds
@@ -81,7 +92,17 @@ key. The key may be a public key, a private key, or a secret key; each of these
 types of keys has subtypes for use in specific mechanisms. This view is
 illustrated in the following figure:
 
-![Object Hierarchy](image003.png "Figure 2"){#figure_2}    
+```mermaid
+flowchart TD
+    obj["Cryptoki Object"] --> data["Data Object"]
+    obj --> cert["Certificate Object"]
+    obj --> key["Key Object"]
+    key --> pub["Public Key"]
+    key --> priv["Private Key"]
+    key --> secret["Secret Key"]
+```
+
+*Figure 2: Object Hierarchy*
 
 Objects are also classified according to their lifetime and visibility. "Token
 objects" are visible to all applications connected to the token that have
@@ -282,7 +303,13 @@ open session that is logged in). Note that read-only SO sessions do not exist.
 Read-only sessions that are open while the SO is logged in behave identically to
 the "R/O Public Session" state.
 
-![Read-Only session states](image004.png "Figure 3"){#figure_3}    
+```mermaid
+flowchart LR
+    pub["R/O Public Session"] -->|"User logs in"| user["R/O User Functions"]
+    user -->|"User logs out"| pub
+```
+
+*Figure 3: Read-Only session states*
 
 The following table describes the session states:
 
@@ -302,7 +329,15 @@ open session that the normal user is logged into), or the "R/W SO Functions"
 state (if the application already has an open session that the SO is logged
 into).
 
-![Read-Write session states](image005.png "Figure 4"){#figure_4}    
+```mermaid
+flowchart LR
+    pub["R/W Public Session"] -->|"User logs in"| user["R/W User Functions"]
+    user -->|"User logs out"| pub
+    pub -->|"SO logs in"| so["R/W SO Functions"]
+    so -->|"SO logs out"| pub
+```
+
+*Figure 4: Read-Write session states*
 
 The following table describes the session states:
 

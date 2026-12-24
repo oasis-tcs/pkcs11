@@ -1,21 +1,14 @@
-BLOCKDIAG ?= python3 -c "import PIL.Image, PIL.ImageDraw, PIL.ImageFont; PIL.Image.ANTIALIAS = getattr(PIL.Image, 'Resampling', PIL.Image).LANCZOS; PIL.ImageDraw.ImageDraw.textsize = lambda self, text, font=None, *args, **kwargs: (font.getbbox(text)[2] - font.getbbox(text)[0], font.getbbox(text)[3] - font.getbbox(text)[1]) if font else (len(text)*8, 16); PIL.ImageFont.FreeTypeFont.getsize = lambda self, text, *args, **kwargs: (self.getbbox(text)[2] - self.getbbox(text)[0], self.getbbox(text)[3] - self.getbbox(text)[1]); from blockdiag.command import main; import sys; sys.argv[0] = 'blockdiag'; main()"
-
-DIAG_FILES = $(wildcard *.diag)
-PNG_FILES = $(DIAG_FILES:.diag=.png)
-
-%.png: %.diag
-	$(BLOCKDIAG) $< -o $@
-
 INPUT_FILES = $(shell cat files.txt)
 
 all: docs
 
-.PHONY: all build html pdf clean
+.PHONY: all build html pdf latex clean
 
 docs: html pdf
 
-html: $(PNG_FILES)
+html:
 	pandoc -s \
+		--lua-filter=../mermaid.lua \
 		-f markdown-implicit_figures+mark \
 		--toc \
 		--toc-depth=6 \
@@ -25,8 +18,9 @@ html: $(PNG_FILES)
 		-o pkcs11-ug-v3.2.html \
 		$(INPUT_FILES)
 
-pdf: $(PNG_FILES)
+pdf:
 	pandoc -s \
+		--lua-filter=../mermaid.lua \
 		-H header.tex \
 		-f markdown+mark \
 		--toc \
@@ -43,8 +37,9 @@ pdf: $(PNG_FILES)
 		-o pkcs11-ug-v3.2.pdf \
 		$(INPUT_FILES)
 
-latex: $(PNG_FILES)
+latex:
 	pandoc -s \
+		--lua-filter=../mermaid.lua \
 		-H header.tex \
 		-f markdown-implicit_figures+mark \
 		--toc \
@@ -61,4 +56,4 @@ latex: $(PNG_FILES)
 		-o pkcs11-ug-v3.2.latex \
 		$(INPUT_FILES)
 clean:
-	-rm -rf *.html *.pdf *.latex $(PNG_FILES)
+	-rm -rf *.html *.pdf *.latex mermaid-*.png

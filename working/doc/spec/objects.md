@@ -6,7 +6,29 @@ each of which has a given value. Each attribute that an object possesses has
 precisely one value. The following figure illustrates the high-level
 hierarchy of the Cryptoki objects and some of the attributes they support:
 
-![Object Attribute Hierarchy](image002.png "Figure 1"){#figure_1}
+```mermaid
+flowchart TD
+    obj["<b>Object</b><br/>Class"]
+    storage["<b>Storage</b><br/>Token<br/>Private<br/>Label<br/>Modifiable"]
+    hw["<b>Hardware feature</b><br/>Feature type"]
+    mech["<b>Mechanism</b><br/>Mechanism type"]
+    profile["<b>Profile</b><br/>Profile ID"]
+    data["<b>Data</b><br/>Application<br/>Object Identifier<br/>Value"]
+    domain["<b>Domain parameters</b>"]
+    key["<b>Key</b>"]
+    cert["<b>Certificate</b>"]
+
+    obj --> storage
+    obj --> hw
+    obj --> mech
+    obj --> profile
+    storage --> data
+    storage --> domain
+    storage --> key
+    storage --> cert
+```
+
+*Figure 1: Object Attribute Hierarchy*
 
 Cryptoki provides functions for creating, destroying, and copying objects in
 general, and for obtaining and modifying the values of their attributes.

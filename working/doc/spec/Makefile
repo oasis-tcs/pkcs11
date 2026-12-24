@@ -2,12 +2,13 @@ INPUT_FILES = $(shell cat spec_files.txt)
 
 all: docs
 
-.PHONY: all build html pdf
+.PHONY: all build html pdf latex clean
 
 docs: html pdf
 
 html:
 	pandoc -s \
+		--lua-filter=../mermaid.lua \
 		-f markdown-implicit_figures+mark \
 		--toc \
 		--toc-depth=6 \
@@ -19,6 +20,7 @@ html:
 
 pdf:
 	pandoc -s \
+		--lua-filter=../mermaid.lua \
 		-H header.tex \
 		-f markdown+mark \
 		--toc \
@@ -37,6 +39,7 @@ pdf:
 
 latex:
 	pandoc -s \
+		--lua-filter=../mermaid.lua \
 		-H header.tex \
 		-f markdown-implicit_figures+mark \
 		--toc \
@@ -53,4 +56,4 @@ latex:
 		-o pkcs-spec-v3.3.latex \
 		$(INPUT_FILES)
 clean:
-	-rm -rf *.html *.pdf *.latex
+	-rm -rf *.html *.pdf *.latex mermaid-*.png

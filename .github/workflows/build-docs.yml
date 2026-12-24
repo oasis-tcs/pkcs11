@@ -6,11 +6,15 @@ on:
     branches: ["master"]
     paths:
       - 'working/doc/spec/**'
+      - 'working/doc/mermaid.lua'
+      - 'working/doc/puppeteer-config.json'
   pull_request:
     branches: ["master"]
     paths:
       - '.github/workflows/**'
       - 'working/doc/spec/**'
+      - 'working/doc/mermaid.lua'
+      - 'working/doc/puppeteer-config.json'
 
 jobs:
   build:
@@ -19,11 +23,15 @@ jobs:
     strategy:
       fail-fast: false
     container: fedora:latest
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/chromium-browser
     steps:
       - name: Install Dependencies
         run: |
            dnf -y install \
                   make pandoc \
+                  nodejs npm chromium \
                   dejavu-sans-fonts \
                   dejavu-sans-mono-fonts \
                   dejavu-serif-fonts \
@@ -45,6 +53,7 @@ jobs:
                   texlive-sectsty \
                   texlive-selnolig \
                   texlive-unicode-math
+           npm install -g @mermaid-js/mermaid-cli
 
       - name: Checkout Repository
         uses: actions/checkout@v4

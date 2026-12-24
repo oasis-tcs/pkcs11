@@ -8,7 +8,17 @@ functionality.
 
 ### Case 1: Generation of OTP values
 
-![Retrieving OTP values through C_Sign](image004.png "Figure 3"){#figure_3}
+```mermaid
+flowchart TD
+    user(["User"]) <--> client["Client Application"]
+    client <--> clientapi["Client API"]
+    clientapi <-.-> auth["Authentication Server"]
+    client <-->|"C_Sign()"| lib["PKCS #11 Library"]
+    lib <--> connapi["Connected Token API"]
+    connapi <-.-> conntoken(["Connected Token"])
+```
+
+*Figure 3: Retrieving OTP values through C_Sign*
 
 [Figure 3] shows an integration of PKCS #11 into an application that needs to
 authenticate users holding OTP tokens. In this particular example, a connected
@@ -22,7 +32,14 @@ ACE/Agent® software.
 
 ### Case 2: Verification of provided OTP values
 
-![Server-side verification of OTP values](image005.png "Figure 4"){#figure_4}
+```mermaid
+flowchart TD
+    server["Server Application"] <-->|"C_Verify()"| lib["PKCS #11 Library"]
+    lib <--> api["Internal Token API"]
+    api <--> token["Token (or query to authentication server)"]
+```
+
+*Figure 4: Server-side verification of OTP values*
 
 [Figure 4] illustrates the server-side equivalent of the scenario depicted in
 [Figure 3]. In this case, a server application invokes **C_Verify** with the
@@ -30,7 +47,14 @@ received OTP value as the signature value to be verified.
 
 ### Case 3: Generation of OTP keys
 
-![Generation of an OTP key](image006.png "Figure 5"){#figure_5}
+```mermaid
+flowchart TD
+    client["Client Application"] <-->|"C_GenerateKey()"| lib["PKCS #11 Library"]
+    lib <--> api["Internal Token API"]
+    api <--> token["Token (or software version thereof)"]
+```
+
+*Figure 5: Generation of an OTP key*
 
 Figure 5 shows an integration of PKCS #11 into an application that generates OTP
 keys. The application invokes **C_GenerateKey** to generate an OTP key of a

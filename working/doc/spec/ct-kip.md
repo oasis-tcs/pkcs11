@@ -2,7 +2,26 @@
 
 ### Principles of Operation
 
-![PKCS #11 and CT-KIP integration](image007.png "Figure 6"){#figure_6}
+```mermaid
+flowchart TD
+    subgraph apps[" "]
+        direction LR
+        server["Server Application"] <--> client["Client Application"]
+        server ~~~ mid1[" "] ~~~ client
+        client ~~~ spacer["Server Application"]
+        client ~~~ mid2[" "] ~~~ spacer
+    end
+    apps <-->|"C_DeriveKey,<br/>C_WrapKey,<br/>C_Verify"| lib["PKCS #11 Library"]
+    lib <--> api["Internal Token API"]
+    api <--> token["Token (or software version thereof)"]
+
+    style apps fill:none,stroke:none
+    style mid1 fill:none,stroke:none
+    style mid2 fill:none,stroke:none
+    style spacer fill:none,stroke:none,color:transparent
+```
+
+*Figure 6: PKCS #11 and CT-KIP integration*
 
 [Figure 6] shows an integration of PKCS #11 into an application that generates
 cryptographic keys through the use of CT-KIP. The application invokes

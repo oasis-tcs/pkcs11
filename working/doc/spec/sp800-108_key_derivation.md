@@ -636,7 +636,14 @@ output will be produced. The first segment and half of the second segment will
 be used to create the 48-byte key and the third segment will be used to create
 the 16-byte key.
 
-![SP800 Segements Diagram](image003.png "Figure 2"){#figure_2}
+```mermaid
+block-beta
+    columns 7
+    l1["3 KDF Segments of Output:"] s1["32-byte segment"]:2 s2["32-byte segment"]:2 s3["32-byte segment"]:2
+    l2["2 Derived Keys:"] k48["48-byte key"]:3 u1["unused"] k16["16-byte key"] u2["unused"]
+```
+
+*Figure 2: SP800 Segments Diagram*
 
 In the above example, if the **CK_SP800_108_DKM_LENGTH** data field type is
 specified with method **CK_SP800_108_DKM_LENGTH_SUM_OF_KEYS**, then the DKM

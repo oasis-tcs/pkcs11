@@ -104,11 +104,11 @@ various Trust objects to override trust attributes that would otherwise be
 associated with each certificate solely based on EKUs and other extensions
 encountered along the chain.
 
-The following is a sample template for creating an X.509 certificate object:
+The following is a sample template for creating a trust object:
 
 ~~~{.c}
-CK_OBJECT_CLASS class = CKO_CERTIFICATE;
-CK_UTF8CHAR label[] = “A certificate object”;
+CK_OBJECT_CLASS class = CKO_TRUST;
+CK_UTF8CHAR label[] = “A trust object”;
 CK_BYTE issuer[] = {...}; // matches certificate’s issuer 
 CK_BYTE serialNumber[] = {...}; // matches certificate’s serialNumber
 CK_BYTE certificate[] = {...};
@@ -121,8 +121,8 @@ CK_ATTRIBUTE template[] = {
   {CKA_TOKEN, &true, sizeof(true)},
   {CKA_LABEL, label, sizeof(label)-1},
   {CKA_ISSUER, issuer, sizeof(issuer)},
-  {CKA_SERIAL_NUBMER, serialNumber, sizeof(serialNumber)},
-  {CKA_HASH_OF_CERTIIFICATE, hash(hashMec,certificate, sizeof(certificate),hashLen(hashMec)},
+  {CKA_SERIAL_NUMBER, serialNumber, sizeof(serialNumber)},
+  {CKA_HASH_OF_CERTIFICATE, hash(hashMec,certificate, sizeof(certificate),hashLen(hashMec)},
   {CKA_NAME_HASH_ALGORITHM, &hashMech, sizeof(hashMech)},
   {CKA_TRUST_SERVER_AUTH, &trustAnchor, sizeof(trustAnchor) },
   {CKA_TRUST_CODE_SIGNING, &notTrusted, sizeof(notTrusted) }
